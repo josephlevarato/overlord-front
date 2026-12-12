@@ -1,0 +1,37 @@
+---
+import Header from "../components/Header.astro"
+import Footer from "../components/Footer.astro"
+import BaseHead from "../components/BaseHead.astro"
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts'
+import '../styles/global.css'
+
+interface Props {
+    title?: string
+    description?: string
+}
+
+const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props
+
+const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} | ${SITE_TITLE}`
+---
+
+<html lang="en">
+    <head>
+        <BaseHead description={description} title={pageTitle} />
+        <title>{pageTitle}</title>
+        <style>
+            .site-shell {
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: 0 30px;
+            }
+        </style>
+    </head>
+    <body>
+        <Header />
+        <div class="site-shell">
+            <slot />
+        </div>
+        <Footer />
+    </body>
+</html>
