@@ -9,10 +9,13 @@ export default defineConfig({
 	site: 'https://example.com',
 	vite: {
 		optimizeDeps: {
-      include: ['astro/toolbar'],
-    },
+	  		include: ['astro/toolbar'],
+		},
 	},
-	integrations: [mdx(), sitemap()],
+	integrations: [
+		mdx(),
+		sitemap()
+	],
 	fonts: [
 		{
 			provider: fontProviders.local(),
