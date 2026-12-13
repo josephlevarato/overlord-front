@@ -1,0 +1,47 @@
+---
+import { Icon } from 'astro-icon/components'
+import { getCollection } from 'astro:content'
+import ProjectItem from './ProjectItem.astro'
+
+const highlightedProjects = (
+    await getCollection('projects', ({ data }) => !data.draft)
+)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+    .slice(0, 3)
+
+function setBgColor(i: number) {
+    const bgList = new Map<number, string>([
+        [1, 'oklch(25.5% .045 155)'],
+        [2, 'oklch(23% .025 230)'],
+        [3, 'oklch(25% .024 65)']
+    ])
+
+    return bgList.get(i) ?? ''
+}
+
+---
+
+<section id="highlighted-projects">
+    <p class="eyebrow">
+        A few things I've built
+    </p>
+    <div class="projects-title">
+        <h1>
+            Selected projects
+            <span class="dot">.</span>
+        </h1>
+        <a href="/projects">
+            All projects
+            <Icon name="mdi:arrow-right" />
+        </a>
+    </div>
+    <div class="projects-grid">
+        {highlightedProjects.map((p, i) =>
+            <ProjectItem
+                project={p}
+                tilt={i % 2 == 0 ? 'right' : 'left'}
+                bgColor={setBgColor(i)}
+            />
+        )}
+    </div>
+</section>

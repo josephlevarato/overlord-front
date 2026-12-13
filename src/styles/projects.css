@@ -1,0 +1,88 @@
+/**
+    NOTE: This file covers the following:
+    - Highlighted projects
+    - Projects index
+    - Project detail
+*/
+
+#highlighted-projects {
+    .projects-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            color: var(--muted-foreground);
+            gap: 1rem;
+        }
+    }
+
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .project-card {
+        background: var(--card);
+        border: solid 1px var(--border);
+        border-radius: 7px;
+        transition: border-color 0.2s, transform 0.2s;
+        overflow: hidden;
+
+        .visual {
+
+        }
+
+        .content {
+            padding: 21px 20px 22px;
+
+            .title {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                h2 {
+                    letter-spacing: -.4px;
+                    font-size: 22px;
+                    font-weight: 400;
+                }
+
+                svg {
+                    color: var(--muted-foreground);
+                }
+            }
+
+            .category {
+                color: var(--muted-foreground);
+                margin-top: 10px;
+                font-size: 14px;
+            }
+
+            .description {
+                color: var(--muted-foreground);
+                min-height: 60px;
+                margin: 15px 0 19px;
+                line-height: 1.85;
+            }
+
+            .tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+
+                span {
+                    font: 12px var(--font-mono);
+                    border: solid 1px var(--border);
+                    color: var(--muted-foreground);
+                    background: var(--muted);
+                    padding: 4px 6px;
+                    border-radius: 3px;
+                }
+            }
+        }
+    }
+}

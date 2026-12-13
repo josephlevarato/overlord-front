@@ -1,6 +1,7 @@
 @import 'header.css';
 @import 'landing.css';
 @import 'about.css';
+@import 'projects.css';
 
 :root {
 	--primary: oklch(43% .09 155);
@@ -10,6 +11,8 @@
 	--color-foreground: oklch(93% .007 145);
 	--muted-foreground: oklch(64% .012 155);
 	--primary-foreground: oklch(96% .02 145);
+	--muted: oklch(21.5% .01 155);
+	--card: oklch(18.5% .01 155);
 }
 
 @layer base {
