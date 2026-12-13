@@ -1,0 +1,20 @@
+---
+import dayjs from 'dayjs'
+
+function age() {
+    const birthday = dayjs('1993-01-27')
+    return dayjs().diff(birthday, 'y')
+}
+
+export function experience() {
+    const certDay = dayjs('2018-09-05')
+    return dayjs().diff(certDay, 'y')
+}
+---
+
+<section id="landing">
+    <p>
+        Hey this is a test: I am {age} years old and I have {experience} years of experience.
+    </p>
+</section>
+
