@@ -2,6 +2,7 @@
     padding: 40px 0;
     display: grid;
     grid-template-columns: 1fr 1.75fr;
+    border-bottom: 1px solid var(--border);
 
     h2 {
         margin-top: 12px;

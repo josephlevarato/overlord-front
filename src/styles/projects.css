@@ -6,6 +6,8 @@
 */
 
 #highlighted-projects {
+    margin-top: 60px;
+
     .projects-title {
         display: flex;
         justify-content: space-between;
