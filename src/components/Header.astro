@@ -6,29 +6,15 @@ import logo from '../assets/icons/logo.svg'
 ---
 
 <header>
+    <a href="/">
+        <Image src={logo} alt="logo" />
+        <h1>
+            {SITE_TITLE}
+        </h1>
+    </a>
 	<nav>
-		<h2>
-			<a href="/">
-				<Image src={logo} alt="logo" />
-				{SITE_TITLE}
-			</a>
-		</h2>
-		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/blog">Blog</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
-		</div>
+		<HeaderLink href="/">Home</HeaderLink>
+		<HeaderLink href="/blog">Blog</HeaderLink>
+		<HeaderLink href="/about">About</HeaderLink>
 	</nav>
 </header>
-<style>
-	header {
-		max-width: 1100px;
-		margin: 0 auto;
-		padding: 0 30px;
-
-		img {
-			height: 40px;
-			width: 40px;
-		}
-	}
-</style>
