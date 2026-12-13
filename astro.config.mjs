@@ -19,25 +19,35 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.local(),
-			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
+			name: 'DM Sans',
+			cssVariable: '--font-sans',
 			fallbacks: ['sans-serif'],
 			options: {
 				variants: [
 					{
-						src: ['./src/assets/fonts/atkinson-regular.woff'],
+						src: ['./src/assets/fonts/dm-sans.ttf'],
 						weight: 400,
 						style: 'normal',
 						display: 'swap',
-					},
+					}
+				]
+			}
+		},
+		{
+			provider: fontProviders.local(),
+			name: 'IBM Plex Mono',
+			cssVariable: '--font-mono',
+			fallbacks: ['monospace'],
+			options: {
+				variants: [
 					{
-						src: ['./src/assets/fonts/atkinson-bold.woff'],
-						weight: 700,
+						src: ['./src/assets/fonts/ibm-plex-mono.ttf'],
+						weight: 400,
 						style: 'normal',
 						display: 'swap',
-					},
-				],
-			},
-		},
+					}
+				]
+			}
+		}
 	],
 });
