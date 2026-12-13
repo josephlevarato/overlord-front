@@ -2,8 +2,7 @@
 import { getCollection } from 'astro:content'
 import AboutItem from './AboutItem.astro'
 
-const sections = (await getCollection('about'))
-
+const sections = await getCollection('about')
 ---
 
 <section id="about">

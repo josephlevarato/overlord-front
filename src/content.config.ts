@@ -24,4 +24,25 @@ const about = defineCollection({
 	})
 })
 
-export const collections = { blog, about };
+const projects = defineCollection({
+	loader: glob({
+		base: './src/content/projects',
+		pattern: '**/*.md',
+		generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+	}),
+	schema: () => z.object({
+		title: z.string(),
+		description: z.string(),
+		category: z.string(),
+		image: z.string(),
+		tags: z.array(z.string()),
+		date: z.coerce.date(),
+		draft: z.boolean().optional(),
+	})
+})
+
+export const collections = {
+	blog,
+	about,
+	projects,
+};

@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { Icon } from 'astro-icon/components'
+
+interface Props {
+    project: CollectionEntry<'projects'>
+    tilt: 'left' | 'right'
+    bgColor: string
+}
+
+const { project, bgColor, tilt } = Astro.props;
+---
+
+<a class="project-card" href={`/projects/${project.id}`}>
+    <div class="visual" style={`background-color: ${bgColor}`}>
+        <img
+            src={project.data.image}
+            class={`tilt-${tilt}`}
+            alt={project.data.title}
+            loading="lazy"
+        />
+    </div>
+
+    <div class="content">
+        <div class="title">
+            <h2>
+                {project.data.title}
+            </h2>
+            <Icon name="mdi:arrow-top-right" />
+        </div>
+        <p class="category">
+            {project.data.category}
+        </p>
+        <p class="description">
+            {project.data.description}
+        </p>
+        <div class="tags">
+            {project.data.tags.map(tag => (
+                <span>{tag}</span>
+            ))}
+        </div>
+    </div>
+</a>
