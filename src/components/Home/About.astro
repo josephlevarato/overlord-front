@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content'
+import AboutItem from './AboutItem.astro'
+
+const sections = (await getCollection('about'))
+
+---
+
+<section id="about">
+    <div>
+        <div class="eyebrow">
+            The human behind the code
+        </div>
+        <h2>
+            Hi, I'm Joseph
+            <span class="dot">
+                .
+            </span>
+        </h2>
+    </div>
+    <div>
+        {sections.map((section) => {
+            return (
+                <AboutItem section={section} />
+            )
+        })}
+    </div>
+
+</section>
