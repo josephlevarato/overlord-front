@@ -33,8 +33,28 @@
         transition: border-color 0.2s, transform 0.2s;
         overflow: hidden;
 
-        .visual {
+        &:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
 
+        .visual {
+            height: 177px;
+            padding: 30px 25px 0;
+            position: relative;
+            overflow: hidden;
+
+            @media(width >= 1400px) {
+                height: 190px;
+            }
+
+            .tilt-right {
+                transform: rotate(3deg);
+            }
+
+            .tilt-left {
+                transform: rotate(-3deg);
+            }
         }
 
         .content {
