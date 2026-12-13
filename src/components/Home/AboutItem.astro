@@ -1,0 +1,18 @@
+---
+import { type CollectionEntry, render } from 'astro:content'
+
+interface Props {
+    section: CollectionEntry<'about'>;
+}
+
+const { section } = Astro.props;
+const { Content } = await render(section)
+---
+
+<div class="about-item">
+    <h3>
+        {section.data.title}
+    </h3>
+
+    <Content />
+</div>

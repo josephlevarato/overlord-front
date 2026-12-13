@@ -26,10 +26,6 @@
         margin: 24px 0 22px;
         font-size: 4rem;
         line-height: 1.15;
-
-        .dot {
-            color: var(--highlight);
-        }
     }
 
     .intro {
