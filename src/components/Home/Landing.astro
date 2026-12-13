@@ -1,20 +1,58 @@
 ---
 import dayjs from 'dayjs'
+import { Icon } from 'astro-icon/components'
 
 function age() {
     const birthday = dayjs('1993-01-27')
     return dayjs().diff(birthday, 'y')
 }
 
-export function experience() {
+function experience() {
     const certDay = dayjs('2018-09-05')
     return dayjs().diff(certDay, 'y')
 }
+
+const broLookingForAJob = true;
+
 ---
 
 <section id="landing">
-    <p>
-        Hey this is a test: I am {age} years old and I have {experience} years of experience.
-    </p>
+    {broLookingForAJob && (
+        <div class="eyebrow dot-prefix">
+            Open to opportunities
+        </div>
+    )}
+
+    <h1>
+        Thoughtful code.<br />
+        Useful things
+        <span class="dot">.</span>
+    </h1>
+    <div class="intro">
+        <p>
+            I’m Joseph, a Full Stack a {age} years old Web Developer with over {experience} years of building websites and applications.
+        </p>
+        <p>
+            I build useful things and write down what I learn along the way.
+        </p>
+    </div>
+
+    <div class="cta">
+        <a href="/projects" class="primary">
+            Explore my projects
+            <Icon name="mdi:arrow-right" />
+        </a>
+        <a href="/blog">
+            Read my blog
+            <Icon name="mdi:arrow-right" />
+        </a>
+    </div>
+
+    <div class="next">
+        <a href="#about">
+            <Icon name="mdi:arrow-down" />
+            A little more about me
+        </a>
+    </div>
 </section>
 
