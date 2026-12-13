@@ -30,11 +30,11 @@ const projects = defineCollection({
 		pattern: '**/*.md',
 		generateId: ({ entry }) => entry.replace(/\.md$/, ''),
 	}),
-	schema: () => z.object({
+	schema: ({ image }) => z.object({
 		title: z.string(),
 		description: z.string(),
 		category: z.string(),
-		image: z.string(),
+		image: image(),
 		tags: z.array(z.string()),
 		date: z.coerce.date(),
 		draft: z.boolean().optional(),

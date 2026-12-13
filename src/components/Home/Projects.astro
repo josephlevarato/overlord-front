@@ -11,9 +11,9 @@ const highlightedProjects = (
 
 function setBgColor(i: number) {
     const bgList = new Map<number, string>([
-        [1, 'oklch(25.5% .045 155)'],
-        [2, 'oklch(23% .025 230)'],
-        [3, 'oklch(25% .024 65)']
+        [0, 'oklch(25.5% .045 155)'],
+        [1, 'oklch(23% .025 230)'],
+        [2, 'oklch(25% .024 65)']
     ])
 
     return bgList.get(i) ?? ''
