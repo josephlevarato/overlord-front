@@ -1,7 +1,11 @@
+@import 'header.css';
+
 :root {
+	--highlight: oklch(74% .11 155);
 	--border: oklch(28% .011 155);
 	--color-background: oklch(15.5% .008 155);
 	--color-foreground: oklch(93% .007 145);
+	--muted-foreground: oklch(64% .012 155);
 }
 
 @layer base {
@@ -43,4 +47,14 @@ blockquote {
 	padding: 0 0 0 20px;
 	margin: 0;
 	font-size: 1.333em;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+@keyframes pulse {
+	from { filter: drop-shadow(0 0 6px var(--highlight)); }
+	to   { filter: drop-shadow(0 0 3px var(--highlight)); }
 }
