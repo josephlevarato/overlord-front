@@ -3,9 +3,11 @@
 	--color-background: oklch(15.5% .008 155);
 	--color-foreground: oklch(93% .007 145);
 }
+
 body {
 	background-color: var(--color-background);
 	color: var(--color-foreground);
+	font-family: var(--font-sans), sans-serif;
 }
 main {
 
@@ -13,7 +15,7 @@ main {
 
 code {
 	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
+	/*background-color: rgb(var(--gray-light));*/
 	border-radius: 2px;
 }
 pre {
