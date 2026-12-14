@@ -1,10 +1,11 @@
 ---
 title: The portfolio website that took two years to simplify
 description: A developer's journey from custom CMS complexity to file-based
-  simplicity. Learn why I chose Nuxt over Astro, ditched Tailwind for Vuetify,
-  and why markdown files solved my portfolio website problems.
+  simplicity.
 image: ../../assets/articles/website.png
 date: 2024-12-15
+category: Reflections
+readTime: 8
 tags:
   - Nuxt
   - Vuetify

@@ -29,6 +29,8 @@ const articles = defineCollection({
 			description: z.string(),
 			date: z.coerce.date(),
 			image: image(),
+			readTime: z.number(),
+			category: z.string(),
 			tags: z.array(z.string()),
 			draft: z.boolean().optional(),
 		})

@@ -4,6 +4,8 @@ description: How state machines in the Bédéprimée project turned into the
   central point of the checkout and post-checkout process.
 image: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5qghhITR61PdMuMB4yvfcLD0POz_8Mt6WJSMDnJ3aiotNKpJd0d7kUq3J&s=10
 date: 2024-12-13
+readTime: 4
+category: Engineering
 tags:
   - Laravel
 ---

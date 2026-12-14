@@ -4,6 +4,8 @@ description: "How to use custom SVG icons in Vuetify 3: alias strategy, font
   generation, and hybrid approaches with practical examples."
 image: https://images.unsplash.com/photo-1506729623306-b5a934d88b53
 date: 2024-12-14
+readTime: 7
+category: Typescript
 tags:
   - Vue 3
   - Vuetify 3

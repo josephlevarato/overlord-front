@@ -4,3 +4,68 @@
     - Articles index
     - Article detail
 */
+
+#highlighted-articles {
+    margin-top: 60px;
+
+    .articles-list {
+        border-top: solid 1px var(--border);
+
+        .article-item {
+            display: grid;
+            grid-template-columns: 125px 1fr 20px;
+            align-items: center;
+            gap: 25px;
+            padding: 25px 0 25px 5px;
+            transition: background 0.2s;
+            border-bottom: 1px solid var(--border);
+
+            &:hover {
+                background: color-mix(in oklch,var(--card) 50%,transparent);
+
+                h2 {
+                    color: var(--highlight);
+                }
+            }
+
+            .date {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                font: 14px var(--font-mono);
+                color: var(--muted-foreground);
+
+                span {
+                    opacity: 0.7;
+                    font-size: 13px;
+                }
+            }
+
+            .info {
+                .category {
+                    font: 12px var(--font-mono);
+                    color: var(--highlight);
+                    background: var(--accent);
+                    padding: 3px 6px;
+                    border-radius: 3px;
+                }
+
+                h2 {
+                    letter-spacing: -.2px;
+                    margin-top: 10px;
+                    font-size: 24px;
+                    font-weight: normal;
+                }
+
+                p {
+                    color: var(--muted-foreground);
+                    margin-top: 5px;
+                }
+            }
+
+            svg {
+                color: var(--muted-foreground);
+            }
+        }
+    }
+}

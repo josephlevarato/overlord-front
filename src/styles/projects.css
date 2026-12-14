@@ -8,20 +8,6 @@
 #highlighted-projects {
     margin-top: 60px;
 
-    .projects-title {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 25px;
-
-        a {
-            display: inline-flex;
-            align-items: center;
-            color: var(--muted-foreground);
-            gap: 1rem;
-        }
-    }
-
     .projects-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
