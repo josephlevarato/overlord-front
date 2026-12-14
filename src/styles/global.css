@@ -2,6 +2,7 @@
 @import 'landing.css';
 @import 'about.css';
 @import 'projects.css';
+@import 'articles.css';
 
 :root {
 	--primary: oklch(43% .09 155);
