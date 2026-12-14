@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content'
+import { Icon } from 'astro-icon/components'
+import ArticleItem from './ArticleItem.astro'
+
+const highlightedArticles = (
+    await getCollection('articles', ({ data }) => !data.draft)
+)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+    .slice(0, 3)
+---
+
+<section id="highlighted-articles">
+    <p class="eyebrow">
+        Notes from the journey
+    </p>
+    <div class="articles-title">
+        <h1>
+            Latest writings
+            <span class="dot">
+                .
+            </span>
+        </h1>
+        <a href="/articles">
+            All articles
+            <Icon name="mdi:arrow-right" />
+        </a>
+    </div>
+    {highlightedArticles.map((a) => <ArticleItem article={a} />)}
+</section>

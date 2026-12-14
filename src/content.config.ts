@@ -17,6 +17,23 @@ const blog = defineCollection({
 		}),
 });
 
+const articles = defineCollection({
+	loader: glob({
+		base: './src/content/articles',
+		pattern: '**/*.{md,mdx}',
+		generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+	}),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			description: z.string(),
+			date: z.coerce.date(),
+			image: image(),
+			tags: z.array(z.string()),
+			draft: z.boolean().optional(),
+		})
+})
+
 const about = defineCollection({
 	loader: glob({ base: './src/content/about', pattern: '**/*.md' }),
 	schema: () => z.object({
@@ -45,4 +62,5 @@ export const collections = {
 	blog,
 	about,
 	projects,
+	articles,
 };

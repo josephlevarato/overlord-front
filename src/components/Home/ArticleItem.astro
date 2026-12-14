@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { Icon } from 'astro-icon/components'
+import dayjs from 'dayjs'
+
+interface Props {
+    article: CollectionEntry<'articles'>
+}
+
+const { article } = Astro.props;
+---
+
+<a class="article-item" href={`/articles/${article.id}`}>
+    <div class="date">
+        <time>
+            {dayjs(article.data.date).format('DD/MM/YYYY')}
+        </time>
+        <span>5 min read</span>
+    </div>
+    <div class="info">
+        <span class="category">
+            Typescript
+        </span>
+        <h2>
+            {article.data.title}
+        </h2>
+        <p>
+            {article.data.description}
+        </p>
+    </div>
+    <Icon name="mdi:arrow-top-right" />
+</a>
