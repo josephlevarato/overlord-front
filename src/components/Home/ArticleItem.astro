@@ -15,11 +15,13 @@ const { article } = Astro.props;
         <time>
             {dayjs(article.data.date).format('DD/MM/YYYY')}
         </time>
-        <span>5 min read</span>
+        <span>
+            {article.data.readTime} min read
+        </span>
     </div>
     <div class="info">
         <span class="category">
-            Typescript
+            {article.data.category}
         </span>
         <h2>
             {article.data.title}

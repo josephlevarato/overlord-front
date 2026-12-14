@@ -14,7 +14,7 @@ const highlightedArticles = (
     <p class="eyebrow">
         Notes from the journey
     </p>
-    <div class="articles-title">
+    <div class="highlight-title">
         <h1>
             Latest writings
             <span class="dot">
@@ -26,5 +26,7 @@ const highlightedArticles = (
             <Icon name="mdi:arrow-right" />
         </a>
     </div>
-    {highlightedArticles.map((a) => <ArticleItem article={a} />)}
+    <div class="articles-list">
+        {highlightedArticles.map((a) => <ArticleItem article={a} />)}
+    </div>
 </section>

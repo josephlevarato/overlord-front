@@ -2,9 +2,9 @@
 image: '../../assets/articles/supabase.jpg'
 title: Setting up SSO in a self-hosted Supabase instance
 date: 2025-08-09
-description: A step-by-step guide to configuring OAuth SSO authentication
-  (Twitter/X) in a self-hosted Supabase instance using Docker, including
-  frontend integration and common troubleshooting tips
+readTime: 4
+description: A step-by-step guide to configuring OAuth SSO authentication (Twitter/X) in a self-hosted Supabase instance using Docker.
+category: DevOps
 tags:
   - Supabase
   - Docker
