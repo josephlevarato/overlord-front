@@ -1,0 +1,50 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import Default from '../../layouts/Default.astro'
+import { Icon } from 'astro-icon/components'
+import { Image } from 'astro:assets'
+import dayjs from 'dayjs'
+
+import 'github-markdown-css'
+
+export async function getStaticPaths() {
+    const articles = await getCollection('articles');
+    return articles.map((article) => ({
+        params: { slug: article.id },
+        props: article,
+    }));
+}
+
+type Props = CollectionEntry<'article'>;
+
+const article = Astro.props;
+
+const { Content } = await render(article);
+---
+
+<Default>
+    <a class="back" href="/projects">
+        <Icon name="mdi:arrow-left" />
+        All projects
+    </a>
+
+    <div class="eyebrow">
+        {article.data.category}
+    </div>
+
+    <h1>
+        {article.data.title}
+    </h1>
+
+    <p class="meta">
+        {dayjs(article.data.date).format('DD/MM/YYYY')} · {article.data.readTime} min read
+    </p>
+
+    <p class="description">
+        {article.data.description}
+    </p>
+
+    <article class="markdown-body">
+        <Content />
+    </article>
+</Default>
