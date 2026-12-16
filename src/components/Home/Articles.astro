@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
 import { Icon } from 'astro-icon/components'
-import ArticleItem from '../ArticleItem.js'
+import ArticleItem from '../ArticleItem.astro'
 
 const highlightedArticles = (
     await getCollection('articles', ({ data }) => !data.draft)
