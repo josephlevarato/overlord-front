@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import { Image } from 'astro:assets';
+import { Image } from 'astro:assets'
 import { Icon } from 'astro-icon/components'
 import { getProjectColor } from '../lib/project-color.ts'
 
@@ -39,7 +39,7 @@ const background = getProjectColor(project.id, project.data.color)
         <p class="description">
             {project.data.description}
         </p>
-        <div class="tags">
+        <div class="project-tags">
             {project.data.tags.map(tag => (
                 <span>{tag}</span>
             ))}

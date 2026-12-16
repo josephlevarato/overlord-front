@@ -44,28 +44,6 @@ body {
 	color: var(--color-foreground);
 	font-family: var(--font-sans), sans-serif;
 }
-main {
-
-}
-
-code {
-	padding: 2px 5px;
-	/*background-color: rgb(var(--gray-light));*/
-	border-radius: 2px;
-}
-pre {
-	padding: 1.5em;
-	border-radius: 8px;
-}
-pre > code {
-	all: unset;
-}
-blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
-	margin: 0;
-	font-size: 1.333em;
-}
 
 a {
 	color: inherit;
@@ -88,7 +66,6 @@ header, main {
 }
 
 /* highlighted content from landing page */
-
 .highlight-title {
 	display: flex;
 	justify-content: space-between;
@@ -100,6 +77,15 @@ header, main {
 		align-items: center;
 		color: var(--muted-foreground);
 		gap: 1rem;
+	}
+}
+
+/* Override for github-markdown-css */
+article.markdown-body {
+	background: none;
+
+	hr {
+		height: 1px;
 	}
 }
 
