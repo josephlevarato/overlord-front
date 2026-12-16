@@ -4,6 +4,7 @@ description: E-commerce website for an artist that sells pins, stickers and artw
 category: Full-stack application
 image: 'https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3'
 date: 2024-08-15
+color: mint
 tags:
 - Golang
 - Vue 3

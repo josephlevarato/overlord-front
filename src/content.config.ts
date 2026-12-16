@@ -54,6 +54,7 @@ const projects = defineCollection({
 		description: z.string(),
 		category: z.string(),
 		image: image(),
+		color: z.enum(['green', 'blue', 'amber', 'mint', 'teal', 'indigo']).optional(),
 		tags: z.array(z.string()),
 		date: z.coerce.date(),
 		draft: z.boolean().optional(),

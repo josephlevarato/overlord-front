@@ -4,6 +4,7 @@ description: Showcase website for a musician and composer
 image: '../../assets/projects/geoffrey.png'
 category: Full-stack application
 date: 2024-09-05
+color: amber
 tags:
 - Laravel
 - Vuetify

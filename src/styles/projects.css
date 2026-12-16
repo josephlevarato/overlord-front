@@ -53,6 +53,7 @@
         }
 
         .visual {
+            background-color: var(--project-background);
             height: 177px;
             padding: 30px 25px 0;
             position: relative;

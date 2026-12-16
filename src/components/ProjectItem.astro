@@ -2,18 +2,20 @@
 import type { CollectionEntry } from 'astro:content'
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components'
+import { getProjectColor } from '../lib/project-color.ts'
 
 interface Props {
     project: CollectionEntry<'projects'>
     tilt: 'left' | 'right'
-    bgColor: string
 }
 
-const { project, bgColor, tilt } = Astro.props;
+const { project, tilt } = Astro.props;
+
+const background = getProjectColor(project.id, project.data.color)
 ---
 
 <a class="project-card" href={`/projects/${project.id}`}>
-    <div class="visual" style={`background-color: ${bgColor}`}>
+    <div class="visual" style={`--project-background: ${background}`}>
         <Image
             src={project.data.image}
             class={`tilt-${tilt}`}
