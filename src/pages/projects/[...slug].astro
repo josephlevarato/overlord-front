@@ -1,0 +1,73 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import Default from '../../layouts/Default.astro'
+import { Icon } from 'astro-icon/components'
+import { Image } from 'astro:assets'
+import dayjs from 'dayjs'
+import { getProjectColor } from '../../lib/project-color.ts'
+
+import 'github-markdown-css'
+
+export async function getStaticPaths() {
+    const projects = await getCollection('projects');
+    return projects.map((project) => ({
+        params: { slug: project.id },
+        props: project,
+    }));
+}
+
+type Props = CollectionEntry<'project'>;
+
+const project = Astro.props;
+
+const { Content } = await render(project);
+const background = getProjectColor(project.id, project.data.color)
+
+---
+
+<Default>
+    <main id="project-detail">
+        <a class="back" href="/projects">
+            <Icon name="mdi:arrow-left" />
+            All projects
+        </a>
+
+        <div class="eyebrow">
+            {project.data.category} · {dayjs(project.data.date).format('DD/MM/YYYY')}
+        </div>
+
+        <h1>
+            {project.data.title}
+            <span class="dot">
+                .
+            </span>
+        </h1>
+
+        <p class="description">
+            {project.data.description}
+        </p>
+
+        <div class="project-tags">
+            {project.data.tags.map(tag => (
+                    <span>{tag}</span>
+            ))}
+        </div>
+
+        <div
+            class="visual"
+            style={`--project-background: ${background}`}
+        >
+            <Image
+                src={project.data.image}
+                alt={project.data.title}
+                loading="eager"
+                width={526}
+                height={346}
+            />
+        </div>
+
+        <article class="markdown-body">
+            <Content />
+        </article>
+    </main>
+</Default>
