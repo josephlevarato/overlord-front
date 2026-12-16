@@ -5,6 +5,7 @@ description: E-commerce website for an artist that sells pins, stickers and
 image: '../../assets/projects/bedeprimee.png'
 category: Full-stack application
 date: 2024-10-10
+color: blue
 tags:
   - Laravel
   - Vuetify

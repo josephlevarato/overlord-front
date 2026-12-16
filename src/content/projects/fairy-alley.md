@@ -4,6 +4,7 @@ description: Booking platform for health related activities.
 image: '../../assets/projects/adf.png'
 date: 2024-11-20
 category: Full-stack application
+color: green
 tags:
 - Laravel
 - Vue 3

@@ -8,17 +8,6 @@ const highlightedProjects = (
 )
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
     .slice(0, 3)
-
-function setBgColor(i: number) {
-    const bgList = new Map<number, string>([
-        [0, 'oklch(25.5% .045 155)'],
-        [1, 'oklch(23% .025 230)'],
-        [2, 'oklch(25% .024 65)']
-    ])
-
-    return bgList.get(i) ?? ''
-}
-
 ---
 
 <section id="highlighted-projects">
@@ -40,7 +29,6 @@ function setBgColor(i: number) {
             <ProjectItem
                 project={p}
                 tilt={i % 2 == 0 ? 'right' : 'left'}
-                bgColor={setBgColor(i)}
             />
         )}
     </div>

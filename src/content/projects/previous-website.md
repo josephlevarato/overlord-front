@@ -6,6 +6,7 @@ image: 'https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.
 date: 2024-12-15
 link: https://josephlevarato.me
 source: https://github.com/Drillan767/overlord-front
+color: teal
 tags:
 - Laravel
 - Vuetify
