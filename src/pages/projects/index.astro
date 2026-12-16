@@ -1,7 +1,61 @@
 ---
+import { getCollection } from 'astro:content'
 import Default from '../../layouts/Default.astro'
+import ProjectItem from '../../components/ProjectItem.astro'
+
+const projectsList = (
+    await getCollection('projects', ({ data }) => !data.draft)
+)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+
+const nbProjects = String(projectsList.length).padStart(2, '0')
+
+function setBgColor(i: number) {
+    const bgList = new Map<number, string>([
+        [0, 'oklch(25.5% .045 155)'],
+        [1, 'oklch(23% .025 230)'],
+        [2, 'oklch(25% .024 65)']
+    ])
+
+    const index = i % 3
+
+    return bgList.get(index) ?? ''
+}
 ---
 
 <Default>
-    <h1>Projets</h1>
+    <main id="projects">
+        <p class="eyebrow">
+            From ideas to implementation
+        </p>
+        <h1>
+            Projects
+            <span class="dot">
+                .
+            </span>
+        </h1>
+
+        <p class="intro">
+            A collection of things I've built and / or learnt from.
+        </p>
+
+        <p class="listing-labels">
+            <span>
+                Selected works
+            </span>
+            <span>
+                {nbProjects} projects
+            </span>
+        </p>
+
+        <div class="projects-grid">
+            {projectsList.map((p, i) => (
+                <ProjectItem
+                    key={i} project={p}
+                    tilt={i % 2 == 0 ? 'right' : 'left'}
+                    bgColor={setBgColor(i)}
+                />
+            ))}
+        </div>
+    </main>
 </Default>

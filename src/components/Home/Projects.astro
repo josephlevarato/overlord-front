@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components'
 import { getCollection } from 'astro:content'
-import ProjectItem from './ProjectItem.astro'
+import ProjectItem from '../ProjectItem.js'
 
 const highlightedProjects = (
     await getCollection('projects', ({ data }) => !data.draft)
