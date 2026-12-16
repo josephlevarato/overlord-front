@@ -9,32 +9,6 @@
     margin-top: 60px;
 }
 
-#projects {
-    min-height: calc(100vh - 230px);
-    padding-top: 75px;
-
-    h1 {
-        letter-spacing: -2px;
-        margin-top: 16px;
-        font-size: 3rem;
-    }
-
-    .intro {
-        color: var(--muted-foreground);
-        font-size: 1.2rem;
-        margin-top: 18px;
-        margin-bottom: 60px;
-    }
-
-    .listing-labels {
-        font: 14px var(--font-mono);
-        color: var(--muted-foreground);
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 1rem;
-    }
-}
-
 #project-detail {
     max-width: 710px;
     min-height: calc(100vh - 230px);
