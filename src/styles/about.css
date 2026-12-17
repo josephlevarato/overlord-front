@@ -4,6 +4,10 @@
     grid-template-columns: 1fr 1.75fr;
     border-bottom: 1px solid var(--border);
 
+    @media (width <= 760px) {
+        grid-template-columns: 1fr;
+    }
+
     h2 {
         margin-top: 12px;
     }

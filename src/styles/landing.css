@@ -16,7 +16,6 @@
             left: 0;
             top: 40%;
             animation: pulse 1s ease-in-out infinite alternate;
-
         }
     }
 
@@ -42,6 +41,10 @@
         display: flex;
         align-items: center;
         gap: 2rem;
+
+        @media (width <= 760px) {
+            flex-direction: column;
+        }
 
         a {
             display: inline-flex;
