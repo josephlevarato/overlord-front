@@ -11,7 +11,7 @@ const articlesList = (
 const nbArticles = String(articlesList.length).padStart(2, '0')
 ---
 
-<Default>
+<Default title="Articles" description="The voices in my head need a canvas.">
     <main id="articles">
         <p class="eyebrow">
             The voices in my head need a canvas.
@@ -38,7 +38,7 @@ const nbArticles = String(articlesList.length).padStart(2, '0')
         </p>
 
         <div class="articles-list">
-            {articlesList.map((a) => <ArticleItem key={a.id} article={a} />)}
+            {articlesList.map((a) => <ArticleItem article={a} />)}
         </div>
     </main>
 </Default>
