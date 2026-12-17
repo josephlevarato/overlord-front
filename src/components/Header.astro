@@ -3,6 +3,7 @@ import { SITE_TITLE } from '../consts'
 import HeaderLink from './HeaderLink.astro'
 import { Image } from 'astro:assets'
 import logo from '../assets/icons/logo.svg'
+import { Icon } from 'astro-icon/components'
 ---
 
 <header>
@@ -13,8 +14,18 @@ import logo from '../assets/icons/logo.svg'
         </h1>
     </a>
 	<nav>
-		<HeaderLink href="/">Home</HeaderLink>
-		<HeaderLink href="/blog">Blog</HeaderLink>
-		<HeaderLink href="/about">About</HeaderLink>
+		<HeaderLink href="/projects">
+            Project
+        </HeaderLink>
+		<HeaderLink href="/articles">
+            Articles
+        </HeaderLink>
+		<HeaderLink
+            href="/CV-Joseph-Levarato.pdf"
+            target="_blank"
+        >
+            My CV
+            <Icon name="mdi:arrow-top-right" />
+        </HeaderLink>
 	</nav>
 </header>
