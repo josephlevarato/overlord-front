@@ -1,0 +1,51 @@
+---
+import { Icon } from 'astro-icon/components'
+
+const backToTop = () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+    })
+}
+---
+
+<style>
+    .back-to-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2rem;
+        gap: 0.5rem;
+
+        &:hover button {
+            color: var(--color-foreground);
+        }
+
+        button {
+            background: none;
+            color: var(--muted-foreground);
+            cursor: pointer;
+        }
+
+        svg {
+            color: var(--highlight);
+        }
+    }
+</style>
+
+<script>
+    const button = document.querySelector('.back-to-top button');
+    button?.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth',
+        });
+    });
+</script>
+
+<div class="back-to-top">
+    <button>
+        Back to top
+    </button>
+    <Icon name="mdi:arrow-top" />
+</div>
