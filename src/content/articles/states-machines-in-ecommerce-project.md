@@ -87,6 +87,7 @@ enum OrderStatus: string
     case DONE = 'DONE';
     case CANCELLED = 'CANCELLED';
 }
+```
 
 ```php [App\StateMachines\Order.php]
 $transitions = transitions = [
@@ -100,17 +101,21 @@ $transitions = transitions = [
   ],
   OrderStatus::IN_PROGRESS->value => [
       OrderStatus::PENDING_PAYMENT->value,
-      OrderStatus::PAID->value, // Allow direct transition for illustration-only orders
+      // Allow direct transition for illustration-only orders 
+      OrderStatus::PAID->value, 
       OrderStatus::CANCELLED->value,
   ],
   OrderStatus::PAID->value => [
       OrderStatus::TO_SHIP->value,
-      OrderStatus::DONE->value, // Allow direct completion for digital-only illustration orders
-      OrderStatus::CANCELLED->value, // Triggers refund
+      // Allow direct completion for digital-only illustration orders
+      OrderStatus::DONE->value,
+      // Triggers refund
+      OrderStatus::CANCELLED->value, 
   ],
   OrderStatus::TO_SHIP->value => [
       OrderStatus::SHIPPED->value,
-      OrderStatus::CANCELLED->value, // Triggers refund
+      // Triggers refund
+      OrderStatus::CANCELLED->value, 
   ],
   OrderStatus::SHIPPED->value => [
       OrderStatus::DONE->value,
