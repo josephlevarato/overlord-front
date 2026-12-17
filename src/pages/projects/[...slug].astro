@@ -1,12 +1,13 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import Default from '../../layouts/Default.astro'
+import BackToTop from '../../components/BackToTop.astro';
 import { Icon } from 'astro-icon/components'
 import { Image } from 'astro:assets'
 import dayjs from 'dayjs'
 import { getProjectColor } from '../../lib/project-color.ts'
 
-import 'github-markdown-css'
+import 'github-markdown-css/github-markdown-dark.css'
 
 export async function getStaticPaths() {
     const projects = await getCollection('projects');
@@ -16,7 +17,7 @@ export async function getStaticPaths() {
     }));
 }
 
-type Props = CollectionEntry<'project'>;
+type Props = CollectionEntry<'projects'>;
 
 const project = Astro.props;
 
@@ -70,4 +71,5 @@ const background = getProjectColor(project.id, project.data.color)
             <Content />
         </article>
     </main>
+    <BackToTop />
 </Default>
