@@ -15,7 +15,12 @@ const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
 <style>
 	a {
 		display: inline-block;
+		position: relative;
 		text-decoration: none;
+
+		svg {
+			font-size: 14px;
+		}
 	}
 	a.active::after {
 		content: '';
