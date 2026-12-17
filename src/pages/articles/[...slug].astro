@@ -22,7 +22,7 @@ const article = Astro.props;
 const { Content } = await render(article);
 ---
 
-<Default>
+<Default title={article.data.title} description={article.data.description}>
     <main class="article-detail">
         <a class="back" href="/articles">
             <Icon name="mdi:arrow-left" />

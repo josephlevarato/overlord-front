@@ -1,7 +1,6 @@
 #landing {
     padding: 100px 0 86px;
     border-bottom: 1px solid var(--border);
-    scroll-behavior: smooth;
 
     .eyebrow.dot-prefix {
         position: relative;
