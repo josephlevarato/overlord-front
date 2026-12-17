@@ -12,7 +12,7 @@ const nbProjects = String(projectsList.length).padStart(2, '0')
 ---
 
 <Default title="Projects" description="From ideas to implementation">
-    <main id="projects">
+    <section id="projects">
         <p class="eyebrow">
             From ideas to implementation
         </p>
@@ -41,5 +41,5 @@ const nbProjects = String(projectsList.length).padStart(2, '0')
                 <ProjectItem project={p} tilt={i % 2 == 0 ? 'right' : 'left'} />
             ))}
         </div>
-    </main>
+    </section>
 </Default>

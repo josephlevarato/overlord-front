@@ -12,6 +12,10 @@ header {
         align-items: center;
         gap: 1rem;
 
+        @media (max-width: 760px) {
+            gap: 10px;
+        }
+
         img {
             height: 40px;
             width: 40px;
@@ -22,6 +26,11 @@ header {
         h1 {
             font-size: 1rem;
             font-weight: 400;
+
+            @media (max-width: 760px) {
+                font-size: 14px;
+                font-weight: bold;
+            }
         }
     }
 
@@ -32,5 +41,10 @@ header {
         color: var(--muted-foreground);
         gap: 2rem;
         position: relative;
+
+        @media (max-width: 760px) {
+            gap: 12px;
+            font-size: 14px;
+        }
     }
 }

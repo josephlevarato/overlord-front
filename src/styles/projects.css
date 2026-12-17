@@ -1,12 +1,15 @@
-/**
-    NOTE: This file covers the following:
-    - Highlighted projects
-    - Projects index
-    - Project detail
-*/
-
 #highlighted-projects {
     margin-top: 60px;
+
+    @media (width <= 760px) {
+        margin-top: 35px;
+    }
+
+    .eyebrow {
+        @media (width <= 760px) {
+            margin-bottom: 20px;
+        }
+    }
 }
 
 #project-detail {

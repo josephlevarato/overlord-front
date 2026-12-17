@@ -1,12 +1,11 @@
-/**
-    NOTE: This file covers the following:
-    - Highlighted articles
-    - Articles index
-    - Article detail
-*/
-
 #highlighted-articles {
     margin-top: 60px;
+
+    .eyebrow {
+        @media (width <= 760px) {
+            margin-bottom: 20px;
+        }
+    }
 }
 
 .articles-list {
@@ -33,12 +32,27 @@
             }
         }
 
+        @media (max-width: 760px) {
+            grid-template-columns: minmax(0,1fr) 20px;
+            gap: 10px;
+            padding: 22px 0;
+        }
+
+
         .date {
             display: flex;
             flex-direction: column;
             gap: 10px;
             font: 14px var(--font-mono);
             color: var(--muted-foreground);
+
+            @media (max-width: 760px) {
+                flex-direction: row;
+                gap: 10px;
+                grid-area: 1/1;
+                font-size: 13px;
+                display: flex;
+            }
 
             span {
                 opacity: 0.7;
@@ -47,6 +61,9 @@
         }
 
         .info {
+            @media (max-width: 760px) {
+                grid-area: 2/1;
+            }
             .category {
                 font: 12px var(--font-mono);
                 color: var(--highlight);
@@ -70,6 +87,10 @@
 
         svg {
             color: var(--muted-foreground);
+
+            @media (max-width: 760px) {
+                grid-area: 2/2;
+            }
         }
     }
 }
