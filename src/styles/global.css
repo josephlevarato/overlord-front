@@ -79,11 +79,21 @@ header, main {
 	align-items: center;
 	margin-bottom: 25px;
 
+	@media (width <= 760px) {
+		flex-direction: column;
+		gap: 15px;
+		align-items: flex-start;
+	}
+
 	a {
 		display: inline-flex;
 		align-items: center;
 		color: var(--muted-foreground);
 		gap: 1rem;
+
+		@media (width <= 760px) {
+			align-self: flex-end;
+		}
 	}
 }
 
@@ -99,6 +109,10 @@ article.markdown-body {
 #projects, #articles {
 	min-height: calc(100vh - 230px);
 	padding-top: 75px;
+
+	@media (width <= 760px) {
+		padding-top: 40px;
+	}
 
 	h1 {
 		letter-spacing: -2px;

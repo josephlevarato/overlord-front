@@ -20,6 +20,10 @@ const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
 
 		svg {
 			font-size: 14px;
+
+			@media (max-width: 760px) {
+				display: none;
+			}
 		}
 	}
 	a.active::after {

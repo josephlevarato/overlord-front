@@ -2,6 +2,10 @@
     padding: 100px 0 86px;
     border-bottom: 1px solid var(--border);
 
+    @media (width <= 760px) {
+        padding: 40px 0;
+    }
+
     .eyebrow.dot-prefix {
         position: relative;
         padding-left: 25px;
@@ -24,6 +28,10 @@
         margin: 24px 0 22px;
         font-size: 4rem;
         line-height: 1.15;
+
+        @media (width <= 760px) {
+            font-size: 52px;
+        }
     }
 
     .intro {
@@ -80,11 +88,19 @@
         margin-top: 80px;
         color: var(--muted-foreground);
 
+        @media (width <= 760px) {
+            margin-top: 40px;
+        }
+
         a {
             font-family: var(--font-mono);
             font-size: 13px;
             display: flex;
             gap: 10px;
+
+            @media (width <= 760px) {
+                justify-content: center;
+            }
         }
     }
 }

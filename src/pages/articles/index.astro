@@ -12,7 +12,7 @@ const nbArticles = String(articlesList.length).padStart(2, '0')
 ---
 
 <Default title="Articles" description="The voices in my head need a canvas.">
-    <main id="articles">
+    <section id="articles">
         <p class="eyebrow">
             The voices in my head need a canvas.
         </p>
@@ -40,6 +40,6 @@ const nbArticles = String(articlesList.length).padStart(2, '0')
         <div class="articles-list">
             {articlesList.map((a) => <ArticleItem article={a} />)}
         </div>
-    </main>
+    </section>
 </Default>
 
