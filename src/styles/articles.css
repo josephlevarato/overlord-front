@@ -21,6 +21,10 @@
         transition: background 0.2s;
         border-bottom: 1px solid var(--border);
 
+        &:last-of-type {
+            border-bottom: none;
+        }
+
         &:hover {
             background: color-mix(in oklch,var(--card) 50%,transparent);
 
@@ -67,5 +71,50 @@
         svg {
             color: var(--muted-foreground);
         }
+    }
+}
+
+.article-detail {
+    max-width: 710px;
+    min-height: calc(100vh - 232px);
+    margin: 0 auto;
+    padding: 55px 0 30px;
+
+    .back {
+        display: flex;
+        gap: 10px;
+        color: var(--muted-foreground);
+        margin-bottom: 50px;
+
+        &:hover {
+            color: var(--highlight);
+        }
+    }
+
+    h1 {
+        letter-spacing: -1.7px;
+        margin: 18px 0;
+        font-size: 50px;
+        font-weight: 550;
+        line-height: 1.2;
+    }
+
+    .meta {
+        color: var(--muted-foreground);
+        font: 14px var(--font-mono);
+        display: flex;
+        gap: 10px;
+    }
+
+    .description {
+        color: var(--muted-foreground);
+        margin: 25px 0 35px;
+        line-height: 1.8;
+        font-size: 20px;
+    }
+
+    .markdown-body {
+        border-top: 1px solid var(--border);
+        padding-top: 50px;
     }
 }
